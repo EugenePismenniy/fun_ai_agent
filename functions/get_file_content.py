@@ -1,7 +1,6 @@
 
 import os
-
-MAX_CHARS = 10000
+from functions.configs import MAX_CHARS
 
 def get_file_content(working_directory, file_path):
     
