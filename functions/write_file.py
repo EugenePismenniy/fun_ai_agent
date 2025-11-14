@@ -1,6 +1,9 @@
 import os
+from functions.configs import DEFAULT_WORKING_DIRECTORY
 
-def write_file(working_directory, file_path, content):
+def write_file(file_path, content):
+
+    working_directory = DEFAULT_WORKING_DIRECTORY
 
     try:
         working_directory_abspath = os.path.abspath(working_directory)

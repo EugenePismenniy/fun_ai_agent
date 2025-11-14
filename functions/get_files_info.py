@@ -1,7 +1,9 @@
 import os
+from functions.configs import DEFAULT_WORKING_DIRECTORY
 
+def get_files_info(directory="."):
 
-def get_files_info(working_directory, directory="."):
+    working_directory = DEFAULT_WORKING_DIRECTORY
 
     try:
 

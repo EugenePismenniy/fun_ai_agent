@@ -1,2 +1,4 @@
 
 MAX_CHARS = 10000
+
+DEFAULT_WORKING_DIRECTORY = "calculator"

@@ -1,7 +1,10 @@
 import os
 import subprocess
+from functions.configs import DEFAULT_WORKING_DIRECTORY
 
-def run_python_file(working_directory, file_path, args=[]):
+def run_python_file(file_path, args=[]):
+
+    working_directory = DEFAULT_WORKING_DIRECTORY
 
     working_directory_abspath = os.path.abspath(working_directory)
     file_abspath = os.path.abspath(os.path.join(working_directory, file_path))

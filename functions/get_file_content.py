@@ -1,9 +1,12 @@
 
 import os
 from functions.configs import MAX_CHARS
+from functions.configs import DEFAULT_WORKING_DIRECTORY
 
-def get_file_content(working_directory, file_path):
+def get_file_content(file_path):
     
+    working_directory = DEFAULT_WORKING_DIRECTORY
+
     try:
         working_directory_abspath = os.path.abspath(working_directory)
         file_abspath = os.path.abspath(os.path.join(working_directory, file_path))
