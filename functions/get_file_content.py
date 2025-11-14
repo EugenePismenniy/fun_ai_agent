@@ -1,5 +1,6 @@
 
 import os
+from google.genai import types
 from functions.configs import MAX_CHARS
 from functions.configs import DEFAULT_WORKING_DIRECTORY
 
@@ -27,3 +28,18 @@ def get_file_content(file_path):
     
     except Exception as e:
         return f"Error: {e}"
+
+
+schema_get_file_content = types.FunctionDeclaration(
+    name="get_file_content",
+    description="Get the content of the specified file.",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The file path in the working directory.",
+            ),
+        },
+    ),
+)

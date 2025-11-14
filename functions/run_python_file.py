@@ -1,5 +1,6 @@
 import os
 import subprocess
+from google.genai import types
 from functions.configs import DEFAULT_WORKING_DIRECTORY
 
 def run_python_file(file_path, args=[]):
@@ -46,4 +47,26 @@ def run_python_file(file_path, args=[]):
         return "No output produced."
 
     return "\n".join(result_outputs)
+
+
+schema_run_python_file = types.FunctionDeclaration(
+    name="run_python_file",
+    description="Run the specified python file in the working directory",
+    parameters=types.Schema(
+        type=types.Type.OBJECT,
+        properties={
+            "file_path": types.Schema(
+                type=types.Type.STRING,
+                description="The file path in the working directory.",
+            ),
+            "args": types.Schema(
+                type=types.Type.ARRAY,
+                description="The arguments used to launch the python file. This may be a list or a string.",
+                items=types.Schema(
+                    type=types.Type.STRING,
+                )
+            ),
+        },
+    ),
+)
 
