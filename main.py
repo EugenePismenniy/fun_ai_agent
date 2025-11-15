@@ -8,7 +8,7 @@ from functions.get_files_info import schema_get_files_info
 from functions.get_file_content import schema_get_file_content
 from functions.run_python_file import schema_run_python_file
 from functions.write_file import schema_write_file
-
+from functions.call_function import call_function
 
 load_dotenv()
 api_key = os.environ.get("GEMINI_API_KEY")
@@ -71,9 +71,24 @@ response = client.models.generate_content(
 )
 
 function_calls = response.function_calls
+
 if function_calls is not None:
     for fun_call in function_calls:
-        print(f"Calling function: {fun_call.name}({fun_call.args})")
+        
+        function_call_result = call_function(fun_call, verbose_enabled)
+
+        is_fatal = True
+
+        if hasattr(function_call_result, "parts") and len(function_call_result.parts) > 0:
+            first_part = function_call_result.parts[0]
+            if hasattr(first_part, 'function_response') and hasattr(first_part.function_response, 'response'):
+                is_fatal = False
+                if verbose_enabled:
+                    print(f"-> {function_call_result.parts[0].function_response.response}")
+        
+        if is_fatal:
+            raise Exception("Fatal: no function_call_result")
+
 else:
     print(response.text)
 
