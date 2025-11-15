@@ -61,7 +61,7 @@ schema_run_python_file = types.FunctionDeclaration(
             ),
             "args": types.Schema(
                 type=types.Type.ARRAY,
-                description="The arguments used to launch the python file. This may be a list or a string.",
+                description="The arguments used to launch the python file. This may be a list or a string. If arguments don't specifyed - run the file with no arguments",
                 items=types.Schema(
                     type=types.Type.STRING,
                 )
